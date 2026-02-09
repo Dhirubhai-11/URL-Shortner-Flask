@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>URL Shortener</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>🔗 URL Shortener</h1>
+    <p>Paste your long URL and get a short one</p>
+
+    <form method="POST">
+    <input type="text" name="long_url" placeholder="Enter long URL here..." required>
+    <button type="submit">Shorten URL</button>
+</form>
+
+
+    {% if short_url %}
+    <div class="result">
+        <a href="{{ short_url }}" target="_blank" id="shortLink">
+            {{ short_url }}
+        </a>
+        <button class="copy-btn" onclick="copyURL()">📋</button>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+function copyURL() {
+    const text = document.getElementById("shortLink").innerText;
+    navigator.clipboard.writeText(text);
+    alert("Short URL copied!");
+}
+</script>
+
+</body>
+</html>
